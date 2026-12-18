@@ -8,7 +8,7 @@
 
 using namespace std;
 
-//Вычисление SSIM по яркости Y в неперекрывающихся окнах 8x8
+//Вычисление SSIM
 static double CalcSsim(const Image& a, const Image& b) {
     int w = a.width;
     int h = a.height;
@@ -111,7 +111,7 @@ static double CalcSsim(const Image& a, const Image& b) {
     return res;
 }
 
-//Верхняя регуляризованная неполная гамма-функция Q(a, x) для вычисления p-value критерия хи-квадрат
+//Гамма-функция для хи-квадрат
 static double GammaQ(double a, double x) {
     if (a <= 0.0) {
         return 0.0;
@@ -459,9 +459,7 @@ QualityResult EvaluateQuality(const Image& original, const Image& stego) {
 //Стегоанализ изображения
 AnalysisResult RunSteganalysis(const Image& img) {
     if (img.IsEmpty()) {
-        throw runtime_error(
-            "Невозможно провести стегоанализ пустого изображения."
-        );
+        throw runtime_error("Невозможно провести стегоанализ пустого изображения.");
     }
 
     const double windows[4] = {
@@ -485,13 +483,7 @@ AnalysisResult RunSteganalysis(const Image& img) {
         double pVal = 0.0;
         int df = 1;
 
-        ChiSquareWindow(
-            img.pixels,
-            cnt,
-            chi2,
-            df,
-            pVal
-        );
+        ChiSquareWindow(img.pixels, cnt, chi2, df, pVal);
 
         if (pVal > bestP) {
             bestP = pVal;

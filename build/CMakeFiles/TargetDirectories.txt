@@ -1,0 +1,4 @@
+/home/maslova/Рабочий стол/Курсач/StegoShield-LSB/build/CMakeFiles/stegoshield_gui.dir
+/home/maslova/Рабочий стол/Курсач/StegoShield-LSB/build/CMakeFiles/stegoshield_tests.dir
+/home/maslova/Рабочий стол/Курсач/StegoShield-LSB/build/CMakeFiles/edit_cache.dir
+/home/maslova/Рабочий стол/Курсач/StegoShield-LSB/build/CMakeFiles/rebuild_cache.dir

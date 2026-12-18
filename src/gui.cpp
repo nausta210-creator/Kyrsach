@@ -733,7 +733,7 @@ void MainWindow::LoadTableFromFile(const string& path, const QString& title) {
     table->setRowCount(0);
     modeLabel->setText(title);
 
-    //Потоковое чтение по одной записи без вспомогательного массива
+    //Потоковое чтение
     int total = storage.CountRecords(path);
 
     for (int i = 0; i < total; i++) {

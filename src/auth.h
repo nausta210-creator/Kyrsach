@@ -17,12 +17,12 @@ private:
     string authFile;
 
     struct AuthRecord {
-        char magic[4];          //STGA
-        uint32_t version;       //Версия формата = 1
-        uint32_t iterations;    //Число раундов хеширования
-        char username[64];      //Логин
-        uint8_t salt[16];       //Случайная соль
-        uint8_t hash[32];       //Итерированный SHA-256
+        char magic[4];          
+        uint32_t version;       
+        uint32_t iterations;   
+        char username[64];      
+        uint8_t salt[16];      
+        uint8_t hash[32];       
     };
 
     vector<uint8_t> HashPassword(const string& password, const uint8_t salt[16], uint32_t iterations) const;

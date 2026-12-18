@@ -8,11 +8,10 @@
 
 using namespace std;
 
-//Заголовок бинарного файла. На диске занимает ровно 16 байт
 struct FileHeader {
     char magic[4];
     uint32_t version;
-    uint32_t recordSize; //Фиксированный размер старой записи: 403 байта
+    uint32_t recordSize; 
     uint32_t reserved;
 };
 

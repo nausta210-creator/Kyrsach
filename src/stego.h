@@ -9,7 +9,6 @@
 
 using namespace std;
 
-//24-битное RGB-изображение (3 байта на пиксель: R, G, B)
 struct Image {
     int width = 0;
     int height = 0;
@@ -20,7 +19,7 @@ struct Image {
     }
 };
 
-//Загрузка и сохранение PNG / BMP (через stb_image / stb_image_write)
+//Загрузка и сохранение PNG / BMP
 Image LoadImageRgb(const string& filePath);
 void SaveImageRgb(const string& filePath, const Image& img);
 Image GenerateTestCover(int width, int height);
@@ -31,7 +30,6 @@ Image MakeLsbPlane(const Image& img);
 uint32_t CalcCapacityBytes(const Image& img, uint8_t bitsPerChannel);
 uint32_t CalcCrc32(const vector<uint8_t>& data);
 
-//Абстрактный базовый класс кодера LSB
 class LsbCoder {
 public:
     virtual ~LsbCoder() = default;
@@ -43,7 +41,7 @@ public:
     virtual string Extract(const Image& stego, uint8_t bitsPerChannel, const string& key) const = 0;
 };
 
-//1. Последовательная замена младших бит (LSB-R)
+//LSB-R
 class LsbReplaceSeq : public LsbCoder {
 public:
     uint8_t GetMethodId() const override {
@@ -55,7 +53,7 @@ public:
     string Extract(const Image& stego, uint8_t bitsPerChannel, const string& key) const override;
 };
 
-//2. Псевдослучайная замена по ключу PRNG (LSB-R PRNG)
+//LSB-R PRNG
 class LsbReplacePrng : public LsbCoder {
 public:
     uint8_t GetMethodId() const override {
@@ -67,7 +65,7 @@ public:
     string Extract(const Image& stego, uint8_t bitsPerChannel, const string& key) const override;
 };
 
-//3. Метод LSB Matching (+1 / -1)
+//LSB Matching (+1 / -1)
 class LsbMatchingPm1 : public LsbCoder {
 public:
     uint8_t GetMethodId() const override {

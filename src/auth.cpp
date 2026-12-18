@@ -144,10 +144,9 @@ string BytesToHex(const vector<uint8_t>& bytes) {
     return oss.str();
 }
 
-//Конструктор менеджера авторизации
 AuthManager::AuthManager(const string& filePath) : authFile(filePath) {}
 
-//Хеширование пароля с солью и несколькими итерациями
+//Хеширование пароля
 vector<uint8_t> AuthManager::HashPassword(const string& password, const uint8_t salt[16], uint32_t iterations) const {
     vector<uint8_t> buf;
 
